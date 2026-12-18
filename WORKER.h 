@@ -1,0 +1,45 @@
+// WORKER.h — описание класса работника организации «Синергия»
+#ifndef WORKER_H
+#define WORKER_H
+
+#include <string>
+
+class WORKER {
+private:
+    std::string name;    // фамилия и инициалы работника
+    std::string post;    // название занимаемой должности
+    double salary;       // зарплата, руб.
+    int year;            // год поступления на работу
+
+public:
+    WORKER();                                                            // конструктор по умолчанию
+    WORKER(std::string name, std::string post, double salary, int year); // конструктор с параметрами
+    WORKER(const WORKER& other);                                         // конструктор копирования
+    ~WORKER();                                                           // деструктор
+
+    // методы изменения полей класса
+    void setName(const std::string& n);
+    void setPost(const std::string& p);
+    void setSalary(double s);
+    void setYear(int y);
+
+    // методы получения полей класса
+    std::string getName() const;
+    std::string getPost() const;
+    double getSalary() const;
+    int getYear() const;
+
+    // метод по заданию: стаж работы к указанному году
+    int experience(int currentYear) const;
+
+    // метод по заданию: превышает ли стаж введённое значение
+    bool hasExperienceMoreThan(int currentYear, int minYears) const;
+
+    // метод отображения полей класса
+    void show() const;
+
+    // метод ввода полей с клавиатуры
+    void input();
+};
+
+#endif // WORKER_H
